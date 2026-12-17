@@ -28,8 +28,15 @@ export function getAppointments() {
 }
 export function saveAppointment(appt) {
   const list = getAppointments();
-  list.push(appt);
+  list.push({ status: 'Confirmed', ...appt });
   localStorage.setItem('appointments', JSON.stringify(list));
+  window.dispatchEvent(new Event('appointment-change'));
+}
+export function updateAppointmentStatus(id, status) {
+  const list = getAppointments().map((a) => (a.id === id ? { ...a, status } : a));
+  localStorage.setItem('appointments', JSON.stringify(list));
+  window.dispatchEvent(new Event('appointment-change'));
+  return list;
 }
 export function getReviews() {
   try { return JSON.parse(localStorage.getItem('reviews')) || []; } catch { return []; }

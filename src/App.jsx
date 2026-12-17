@@ -15,6 +15,7 @@ function App() {
   return (
     <HashRouter>
       <Navbar />
+      <Notification />
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<Login />} />
@@ -22,7 +23,16 @@ function App() {
         <Route path="/find-doctor" element={<FindDoctorSearch />} />
         <Route path="/appointment" element={<AppointmentForm />} />
         <Route path="/instant-consultation" element={<AppointmentFormIC />} />
-        <Route path="/notifications" element={<Notification />} />
+        <Route
+          path="/notifications"
+          element={(
+            <div className="page">
+              <h1>Notifications</h1>
+              <p className="page-sub">Your appointment confirmations and updates appear here.</p>
+              <Notification full showEmpty />
+            </div>
+          )}
+        />
         <Route path="/reviews" element={<GiveReviews />} />
         <Route path="/profile" element={<ProfileCard />} />
       </Routes>

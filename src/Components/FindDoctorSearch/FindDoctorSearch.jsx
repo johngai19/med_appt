@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { doctors, specialities } from '../../data';
 import DoctorCard from '../DoctorCard/DoctorCard';
 
@@ -33,6 +34,11 @@ function FindDoctorSearch() {
           <option value="">All Specialities</option>
           {specialities.map((s) => <option key={s} value={s}>{s}</option>)}
         </select>
+      </div>
+      <div className="find-nav-links">
+        <Link to="/appointment" className="btn btn-primary">Book an Appointment</Link>
+        <Link to="/reviews" className="btn btn-outline">Give a Review</Link>
+        <Link to="/instant-consultation" className="btn btn-outline">Instant Consultation</Link>
       </div>
       <h2 className="results-heading">{results.length} doctors available</h2>
       <div className="doctor-grid">

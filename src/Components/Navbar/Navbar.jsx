@@ -18,6 +18,7 @@ function Navbar() {
 
   const logout = () => {
     localStorage.removeItem('authToken');
+    localStorage.removeItem('user');
     window.dispatchEvent(new Event('auth-change'));
     navigate('/');
   };

@@ -1,10 +1,15 @@
 import React, { useState } from 'react';
 import { doctors, getReviews } from '../../data';
+import Popup from '../Popup/Popup';
 
+// GiveReviews — review form. The patient enters their Name, picks the
+// doctor, gives a star rating and a written review. On submit, a Popup
+// confirms "Review Given" and the Give Review button becomes disabled.
 function GiveReviews() {
-  const [form, setForm] = useState({ doctor: '', rating: 0, comments: '' });
+  const [form, setForm] = useState({ name: '', doctor: '', rating: 0, comments: '' });
   const [reviews, setReviews] = useState(getReviews());
   const [submitted, setSubmitted] = useState(false);
+  const [showPopup, setShowPopup] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -13,6 +18,7 @@ function GiveReviews() {
     localStorage.setItem('reviews', JSON.stringify(list));
     setReviews(list);
     setSubmitted(true);
+    setShowPopup(true);
   };
 
   return (
@@ -21,6 +27,11 @@ function GiveReviews() {
       <p className="page-sub">Your feedback helps other patients choose the right doctor.</p>
       <div className="review-layout">
         <form className="review-form" onSubmit={handleSubmit}>
+          <label htmlFor="reviewer-name">Name</label>
+          <input
+            id="reviewer-name" type="text" required placeholder="Enter your name"
+            value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })}
+          />
           <label htmlFor="doctor">Doctor</label>
           <select
             id="doctor" required value={form.doctor}
@@ -45,8 +56,13 @@ function GiveReviews() {
             id="comments" rows="5" required placeholder="Share your experience with this doctor…"
             value={form.comments} onChange={(e) => setForm({ ...form, comments: e.target.value })}
           />
-          {submitted && <p className="form-success">Thank you! Your review has been submitted.</p>}
-          <button type="submit" className="btn btn-primary btn-block">Submit Review</button>
+          {submitted && <p className="form-success">Review Given</p>}
+          <button
+            type="submit" className="btn btn-primary btn-block"
+            disabled={submitted}
+          >
+            Give Review
+          </button>
         </form>
         <div className="review-list">
           <h2>Recent Reviews</h2>
@@ -56,10 +72,18 @@ function GiveReviews() {
               <h3>{r.doctor}</h3>
               <p className="doctor-rating">{'★'.repeat(r.rating)}{'☆'.repeat(5 - r.rating)}</p>
               <p>{r.comments}</p>
+              {r.name && <p className="review-author">Review by {r.name}</p>}
             </div>
           ))}
         </div>
       </div>
+      <Popup show={showPopup} onClose={() => setShowPopup(false)}>
+        <h2>Review Given</h2>
+        <p>
+          Thank you{form.name ? `, ${form.name}` : ''}! Your review
+          {form.doctor ? ` for ${form.doctor}` : ''} has been submitted successfully.
+        </p>
+      </Popup>
     </div>
   );
 }

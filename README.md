@@ -1,8 +1,8 @@
-# Medical Appointment Booking
+# StayHealthy — Medical Appointment Booking
 
 ## Project Title
 
-**Medical Appointment Booking** — the StayHealthy front-end capstone application.
+**StayHealthy — Medical Appointment Booking** — the StayHealthy front-end capstone application.
 
 ## Description
 
@@ -53,6 +53,10 @@ npm run dev      # development server (http://localhost:5173)
 ## Deployment
 
 Deployment URL: https://johngai19.github.io/med_appt/
+
+## Author
+
+Author: Zhiyong Wei
 
 ## Screenshots
 
