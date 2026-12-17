@@ -1,0 +1,1 @@
+{"description":"Backend for StayHealthy (Medical Appointment Booking): auth API plus static hosting of the front-end build.","engines":{"node":">=18"},"main":"server.js","name":"stayhealthy-server","private":true,"scripts":{"start":"node server.js"},"type":"module","version":"1.0.0"}
